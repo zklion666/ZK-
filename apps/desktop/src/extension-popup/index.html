@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ZK 全能下载</title>
+    <!-- 外观还没定下来的那一瞬（lib/theme.ts 执行之前）：系统是深色就先铺深色，不闪一下白 -->
+    <style>
+      @media (prefers-color-scheme: dark) {
+        html:not([data-theme]),
+        html:not([data-theme]) body {
+          background: #1c1c1e;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./main.tsx"></script>
+  </body>
+</html>

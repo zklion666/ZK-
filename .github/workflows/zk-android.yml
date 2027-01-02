@@ -962,6 +962,8 @@ jobs:
           sed -i 's/shasum -a 256 /sha256sum /g' scripts/mobile/android-engine/env.sh scripts/mobile/android-engine/build-ffmpeg.sh
           # python.org 的安卓包成员名带 ./ 前缀（./prefix/、./README.md）：GNU tar 用 prefix 匹配不上，改成整个解开
           sed -i 's| -C "\$OUT" prefix README.md| -C "$OUT"|' scripts/mobile/android-engine/build-python.sh
+          # python.org 官方包里的扩展模块嵌的是它自己构建机的 /home/runner 路径，stage.sh 的“本机路径”检查会误判；改成只查我们仓库的路径
+          sed -i 's#-F -- "\$HOME"#-F -- "${GITHUB_WORKSPACE:-$HOME/work/ZK-}"#g' scripts/mobile/android-engine/stage.sh
           grep -n 'stat -c %s' scripts/mobile/common.sh
           grep -n 'sha1sum\|sha256sum\|libcaptae_mobile.so' scripts/mobile/build-rust-android.sh scripts/mobile/android-engine/env.sh scripts/mobile/android-engine/build-ffmpeg.sh
           grep -n 'android.tar.gz" -C "\$OUT"' scripts/mobile/android-engine/build-python.sh
